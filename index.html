@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תנ״ך יובלים</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2b1524;--deep:#1c0c18;--ink:#ffe9d6;--soft:#e0b9a8;--accent:#6fd3c8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Frank Ruhl Libre",FrankRuehl,David,serif;font-weight:800;line-height:1.1}
+header{position:relative;display:flex;align-items:flex-start;min-height:min(56vh,480px);padding:36px max(5vw,16px);background:var(--deep) url(hero.jpg) center 70%/cover}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(#1c0c18b8,#1c0c1800 60%)}
+header div{position:relative;width:100%;max-width:1240px;margin:auto;margin-top:0}
+h1{font-size:clamp(38px,6vw,52px)}
+header p{margin:8px 0 0;font-size:19px;max-width:34em}
+a,button{color:inherit;font:600 16px/1.3 Assistant,"Segoe UI",Arial,sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:2px solid var(--accent);border-radius:8px;background:none;text-decoration:none;cursor:pointer}
+.main{background:var(--accent);color:#1c0c18}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+form{max-width:440px;margin:auto;padding:40px 16px 72px}
+label{display:block;font-weight:600;margin-bottom:8px}
+.row{display:flex;gap:10px}
+input{flex:1;min-height:48px;padding:8px 14px;border:2px solid var(--soft);border-radius:8px;background:var(--deep);color:var(--ink);font:600 20px Assistant,Arial,sans-serif;letter-spacing:.2em;direction:ltr;text-align:center}
+#msg{min-height:28px;margin:10px 0 0;color:#ffc2ad}
+nav{position:sticky;top:0;z-index:2;background:var(--deep)}
+nav>div{display:flex;gap:4px;max-width:1240px;margin:auto;padding:4px 8px;overflow-x:auto}
+nav a,nav button{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;border:0;background:none;text-decoration:none;cursor:pointer}
+nav button{margin-inline-start:auto;color:var(--soft)}
+section{padding:40px max(5vw,16px)}
+section:nth-of-type(even){background:var(--deep)}
+section>div{max-width:1240px;margin:auto}
+h2{font-size:34px;margin-bottom:12px}
+article{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:20px 0}
+article+article{border-top:1px solid #e0b9a840}
+article img{display:block;width:240px;max-width:100%;border-radius:8px;aspect-ratio:16/9;object-fit:cover}
+article div{flex:1 1 300px}
+h3{font-size:24px}
+article p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+article menu{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
+.none{margin:0;color:var(--soft)}
+.link{flex:1 0 100%;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;direction:ltr;text-align:left;font-size:15px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:560px){article menu{width:100%}article menu .btn{flex:1 1 100%}article img{width:100%}nav a,nav button{padding:0 7px}}
+</style>
+</head>
+<body>
+<header><div><h1>תנ״ך יובלים</h1><p id="lead">האתר פתוח למורים. התלמידים נכנסים למשימה בקישור שהמורה שולח.</p></div></header>
+<form id="gate"><label for="code">קוד מורים</label><div class="row"><input id="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required><button class="btn main" id="enter">כניסה</button></div><p id="msg" role="alert"></p></form>
+<nav id="menu" aria-label="כותרות האתר" hidden><div id="tabs"></div></nav>
+<main id="site" hidden></main>
+<script>
+{
+const BOX={"n":600000,"salt":"iTbUBK80U+QrJiq8FGS3Vg==","iv":"1Gp/HJDLijHqeLGZbRRRpQ==","mac":"R6pau0/YE+W2FU0ZL7RkNSb6No6Up1UogecYQdqAMrY=","data":"LIpEVwX5lV1ieHHHWJBB/B+FYTSygj899oSsttnLrSV23A9IaI+te+vWJ1rB0MzD99kwcSjashG9qmV/bobYIPnRBPun03OjSMKfaRXDV2VkbDjI6I/zK5PZS5OxhfsY9oCsTmuEWAv22komVZFpKQ0hg6p6k8VhEIG9uQdM1CYO6s3pY3jiNhqjoDV/nhvtjMHJ237S1xPctKOVe/VYGUqhOeLDYl1Mn34dCkiICSAdrzeIBGoOi1i3QLnY2mTG6k1OjHF5RWH0Xb0Y0G3ef7u0SrIQhT2p182iw88Zpl9AZGw0Xe4mZssszDq5FqYeMy7rLyguFyuZa0T73QaZtd6nEmp2JusscOZ2vQ+McRGN2DfjzrYdAPqlAbG78rHEQwgaexo1kplWxTcKLGztHJuMTzkvLgBQ6E++LcZJ4EKgAOQV0HIKgVcgBE0t/pMroQVBV4shvlyCaxmQ4lDXPuMEYy4yl3gC47nTO1SeO6OTgN8vf1/talyuc6gEnL2Siaiw4bI4CLuO3/LdaVk+ZS3YM3lZRUd9NbtvEYVjPeFSeNboVAb6S2Jp9Afphiw5J8FxZ4/tmWzn4uTGOPlmALZtosvWYYmWPwXl3KErMBWOyZe4QTt4JXq6l0BzsuRVSs8pq2bc50jZsK6f6E/UVNLDghAQhNRCp8faQQDb6noNbLsqBFFrraobqTlgg9jDZt2tuugCymCKcMEXIX926OG63NTFM2c7WjB/i/wlKei90JWfW2lPzCFTHVjIpWMIDZA/XGKAmPY/p66c/5sU6anyuIcmyzGRRULbggU7UopVsBNDinhTLIJOMexHQvqu+ax5s1ArWu+dxImBcNFWulRwKsanxC5Q6FOBS2FTAeUYkBZkRZkl26uvRsNMmMzBz/E1oN0ehgQlTpBkXRIG88b09D77qkgRAPk6+zMK1kt65zc4z52g5FYhcmuj4tXhldWEKFzfzTdECnWOJcudjbDHCcfJiNIAP2d2iIDawk5O74C3ZlV1ebg9Z2xkQ/Wd/xVQq5Dk8mNzPql4neGIVZrKQul2dyPvQu1pdX6EnlcrFzggGOA6g7QZpKkRvjoZDuKQOmS5G0VzCaMcGlPW/Y4MMp5PttFrgalxZXC7XG/M6EGW5XyUn83UQaYLT4fHMmy8TSn7yniQIlCylUmETOK8GCzYdw6qgqtk7dnZtguhCbNkSIdBuzDy0X4tDV18gIVMZ6L5aiav2irFT3YEejpwJ/nxx5e+HS1aVXBsm58sBPeL+SCOKgyIA4REAIGq+V+URRnEtjJlOBV+J55PigfYyCBKmzCPw7QHMjv0esLxQiKKtKHIbbPr5upsCKr8nMOC1KNiewGLYSQXPMns/Q=="};
+const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ids=['simulations','summaries','presentations','videos'];
+const store={get:()=>{try{return sessionStorage.getItem('teacher')}catch{return null}},set:v=>{try{v?sessionStorage.setItem('teacher',v):sessionStorage.removeItem('teacher')}catch{}}};
+/* The task list is encrypted with the teachers' code, so it can't be read in the page source. */
+const open_=async code=>{
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(BOX.salt),iterations:BOX.n},base,512));
+  const mac=await crypto.subtle.importKey('raw',bits.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify']);
+  if(!await crypto.subtle.verify('HMAC',mac,b64(BOX.mac),b64(BOX.data)))return null;
+  const key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-CBC',false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:b64(BOX.iv)},key,b64(BOX.data))));
+};
+let list=[];
+const show=groups=>{
+  /* The film now lives on this site, so its link points here. */
+  const moved={'https://claude.ai/artifact/LoEFUFKtumyUQSfvEgB9LR':'lech-lecha/'};
+  groups.forEach(g=>g.items.forEach(t=>{if(moved[t.url])t.url=new URL(moved[t.url],location.origin+location.pathname).href}));
+  list=groups.flatMap(g=>g.items);let n=0;
+  $('tabs').innerHTML=groups.map((g,i)=>`<a href="#${ids[i]}">${esc(g.name)}</a>`).join('')+'<button type="button" id="leave">יציאה</button>';
+  $('site').innerHTML=groups.map((g,i)=>`<section id="${ids[i]}"><div><h2>${esc(g.name)}</h2>${g.items.map(t=>{const k=n++;return `<article>${t.img?`<img src="${esc(t.img)}" alt="">`:''}<div><h3>${esc(t.title)}</h3><p>${esc(t.about)}</p></div><menu><button type="button" class="btn main" data-k="${k}">העתקת קישור לתלמידים</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(t.title+'\n'+t.url)}" target="_blank" rel="noopener">שליחה בוואטסאפ</a><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">פתיחה</a></menu></article>`}).join('')||`<p class="none">${esc(g.empty)}</p>`}</div></section>`).join('');
+  $('gate').hidden=true;$('menu').hidden=$('site').hidden=false;
+  $('lead').textContent='בוחרים משימה ושולחים לתלמידים קישור. הקישור פותח להם רק אותה, בלי קוד.';
+  $('leave').onclick=()=>{store.set('');location.hash='';location.reload()};
+};
+$('site').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;const url=list[b.dataset.k].url;
+  try{await navigator.clipboard.writeText(url);b.textContent='הקישור הועתק'}
+  catch{b.textContent='מעתיקים מכאן';const a=b.closest('article');if(!a.querySelector('.link')){const p=document.createElement('div');p.className='link';p.textContent=url;a.append(p)}}
+  setTimeout(()=>b.textContent='העתקת קישור לתלמידים',2500);
+});
+const enter=async(code,quiet)=>{
+  $('enter').disabled=true;$('msg').textContent=quiet?'':'בודק את הקוד';
+  let g=null;try{g=await open_(code)}catch{}
+  $('enter').disabled=false;
+  if(g){$('msg').textContent='';store.set(code);show(g);return}
+  store.set('');$('msg').textContent=quiet?'':'הקוד לא נכון. אפשר לנסות שוב.';if(!quiet)$('code').select();
+};
+$('gate').addEventListener('submit',e=>{e.preventDefault();enter($('code').value.trim())});
+const saved=store.get();if(saved)enter(saved,true);
+}
+</script>
+</body>
+</html>
