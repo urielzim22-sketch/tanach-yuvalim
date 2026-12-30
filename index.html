@@ -43,6 +43,11 @@ h3{font-size:24px}
 article p{margin:6px 0 0;color:var(--soft);max-width:60ch}
 article menu{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
 .none{margin:0;color:var(--soft)}
+article fieldset{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:10px 16px;margin:0;padding:0;border:0}
+article fieldset label{flex:1 1 180px;margin:0;font-size:16px}
+article fieldset input{display:block;width:100%;margin-top:6px;letter-spacing:normal;direction:rtl;text-align:right;font-size:18px}
+article fieldset p{flex:1 0 100%;margin:0;max-width:75ch}
+.btn[aria-disabled=true]{opacity:.5}
 .link{flex:1 0 100%;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;direction:ltr;text-align:left;font-size:15px;overflow-wrap:anywhere;user-select:all}
 @media(max-width:560px){article menu{width:100%}article menu .btn{flex:1 1 100%}article img{width:100%}nav a,nav button{padding:0 7px}}
 </style>
@@ -68,16 +73,30 @@ const open_=async code=>{
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:b64(BOX.iv)},key,b64(BOX.data))));
 };
 let list=[];
+/* A simulation link carries the class and the exam number, as the coordinator's page builds it. */
+const isSim=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u);
+const hex=c=>[...c].map(x=>{const n=x.charCodeAt();return n>=0x5d0&&n<=0x5ea?n-0x5d0+128:n>31&&n<127?n:0}).filter(Boolean).slice(0,40).map(n=>n.toString(16)).join('');
+const simForm=k=>`<fieldset data-sim="${k}"><label>שם המורה<input name="who" maxlength="18" autocomplete="name"></label><label>כיתה<input name="cls" maxlength="12" autocomplete="off" placeholder="יא 3"></label><label>מספר מבחן<input name="num" maxlength="6" inputmode="numeric" autocomplete="off" value="${100+Math.floor(Math.random()*900)}"></label><p role="status">ממלאים שם מורה וכיתה, ואז מעתיקים את הקישור. מספר זהה נותן אותן שאלות, ומספר אחר נותן מבחן אחר. ההגשות נשלחות לבדיקה אצל רכז המקצוע, והציון מופיע לתלמיד באותו דף.</p></fieldset>`;
+const simUrl=a=>{const f=a.querySelector('[data-sim]'),v=n=>f.querySelector('[name='+n+']').value.trim().replace(/\s+/g,' ');
+  const who=v('who'),cls=v('cls'),num=v('num');if(!hex(who)||!hex(cls)||!/^\d{1,6}$/.test(num))return '';
+  return list[f.dataset.sim].url+'?m='+num+'&k='+hex(cls+' - '+who)};
+const simSync=a=>{const u=simUrl(a),w=a.querySelector('[data-wa]');w.setAttribute('aria-disabled',!u);a.querySelector('[data-k]').setAttribute('aria-disabled',!u);
+  if(u){a.querySelector('[data-sim] p').textContent='הקישור מוכן. ההגשות נשלחות לבדיקה אצל רכז המקצוע, והציון מופיע לתלמיד באותו דף.';w.href='https://wa.me/?text='+encodeURIComponent(list[a.querySelector('[data-sim]').dataset.sim].title+'\n'+u)}};
+const simMissing=a=>{const i=[...a.querySelectorAll('[data-sim] input')].find(x=>x.name==='num'?!/^\d{1,6}$/.test(x.value.trim()):!hex(x.value.trim()));if(i)i.focus();a.querySelector('[data-sim] p').textContent='כדי ליצור קישור צריך שם מורה, כיתה ומספר מבחן בספרות.'};
 const show=groups=>{
   list=groups.flatMap(g=>g.items);let n=0;
   $('tabs').innerHTML=groups.map((g,i)=>`<a href="#${ids[i]}">${esc(g.name)}</a>`).join('')+'<button type="button" id="leave">יציאה</button>';
-  $('site').innerHTML=groups.map((g,i)=>`<section id="${ids[i]}"><div><h2>${esc(g.name)}</h2>${g.items.map(t=>{const k=n++;return `<article>${t.img?`<img src="${esc(t.img)}" alt="">`:''}<div><h3>${esc(t.title)}</h3><p>${esc(t.about)}</p></div><menu><button type="button" class="btn main" data-k="${k}">העתקת קישור לתלמידים</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(t.title+'\n'+t.url)}" target="_blank" rel="noopener">שליחה בוואטסאפ</a><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">פתיחה</a></menu></article>`}).join('')||`<p class="none">${esc(g.empty)}</p>`}</div></section>`).join('');
+  $('site').innerHTML=groups.map((g,i)=>`<section id="${ids[i]}"><div><h2>${esc(g.name)}</h2>${g.items.map(t=>{const k=n++;return `<article>${t.img?`<img src="${esc(t.img)}" alt="">`:''}<div><h3>${esc(t.title)}</h3><p>${esc(t.about)}</p></div>${isSim(t.url)?simForm(k):''}<menu><button type="button" class="btn main" data-k="${k}">העתקת קישור לתלמידים</button><a class="btn" data-wa href="https://wa.me/?text=${encodeURIComponent(t.title+'\n'+t.url)}" target="_blank" rel="noopener">שליחה בוואטסאפ</a><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">פתיחה</a></menu></article>`}).join('')||`<p class="none">${esc(g.empty)}</p>`}</div></section>`).join('');
+  document.querySelectorAll('[data-sim]').forEach(f=>simSync(f.closest('article')));
   $('gate').hidden=true;$('menu').hidden=$('site').hidden=false;
   $('lead').textContent='בוחרים משימה ושולחים לתלמידים קישור. הקישור פותח להם רק אותה, בלי קוד.';
   $('leave').onclick=()=>{store.set('');location.hash='';location.reload()};
 };
+$('site').addEventListener('input',e=>{const a=e.target.closest('article');if(a?.querySelector('[data-sim]')){simSync(a);a.querySelector('.link')?.remove()}});
 $('site').addEventListener('click',async e=>{
-  const b=e.target.closest('[data-k]');if(!b)return;const url=list[b.dataset.k].url;
+  const art=e.target.closest('article'),sim=art?.querySelector('[data-sim]');
+  if(sim&&e.target.closest('[data-wa],[data-k]')&&!simUrl(art)){e.preventDefault();return simMissing(art)}
+  const b=e.target.closest('[data-k]');if(!b)return;const url=sim?simUrl(art):list[b.dataset.k].url;
   try{await navigator.clipboard.writeText(url);b.textContent='הקישור הועתק'}
   catch{b.textContent='מעתיקים מכאן';const a=b.closest('article');if(!a.querySelector('.link')){const p=document.createElement('div');p.className='link';p.textContent=url;a.append(p)}}
   setTimeout(()=>b.textContent='העתקת קישור לתלמידים',2500);
