@@ -29,14 +29,19 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #hd{margin:0;padding:8px 16px;min-height:42px;text-align:center;color:var(--soft);font-size:15px}
 #err{max-width:1240px;margin:auto;padding:12px 16px}
 </style>
+<script>
+/* Plays only after a code on the home page, in the last 12 hours */
+{let t=0;try{t=+localStorage.getItem('films')}catch{}if(!(Date.now()-t<432e5))location.replace('../?film='+location.pathname.split('/').filter(x=>x&&x!=='index.html').pop())}
+</script>
 </head>
 <body>
 <header><h1>יהודה ותמר</h1><p>ההבטחה, העירבון וההודאה באמת, בראשית פרק ל״ח</p></header>
-<div class="stage"><video id="film" controls playsinline preload="metadata" poster="poster.jpg" src="tamar.mp4"></video><p id="hd" role="status"></p><p id="err" role="alert" hidden>הסרטון לא נטען. כדאי לרענן את הדף ולבדוק את החיבור לאינטרנט.</p></div>
+<div class="stage"><video id="film" controls controlslist="nodownload" oncontextmenu="return false" playsinline preload="metadata" poster="poster.jpg" data-src="tamar.mp4"></video><p id="hd" role="status"></p><p id="err" role="alert" hidden>הסרטון לא נטען. כדאי לרענן את הדף ולבדוק את החיבור לאינטרנט.</p></div>
 <main><h2>הסצנות בסרטון</h2><div id="scenes"></div></main>
 <script>
 {
 const film=document.getElementById('film'),hd=document.getElementById('hd'),box=document.getElementById('scenes');
+{let t=0;try{t=+localStorage.getItem('films')}catch{}if(Date.now()-t<432e5)film.src=film.dataset.src}
 const scenes=[[6.5,'יהודה ובניו'],[17.5,'תמר מתאלמנת'],[24.5,'מנהג הייבום'],[42.7,'אונן'],[50.8,'ההבטחה של יהודה'],[60.3,'השנים עוברות'],[70,'תמר מחליטה'],[79.6,'ליד הדרך'],[86.5,'יהודה לא מזהה'],[95,'העירבון'],[112.1,'האישה נעלמה'],[121.4,'גזר הדין'],[131.1,'תמר שולחת את החפצים'],[152.4,'צדקה ממני'],[166.3,'פרץ וזרח'],[187.9,'שאלה למחשבה']];
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 box.innerHTML=scenes.map(([t,n],i)=>`<button type="button" id="scene-${i+1}"><img src="s${i+1}.jpg" alt="" loading="lazy" width="480" height="270"><span>${n}<time>${mmss(t)}</time></span></button>`).join('');
