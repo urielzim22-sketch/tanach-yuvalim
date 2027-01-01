@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הסנה הבוער – שמות פרק ג׳</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#3a1f14;--deep:#1d0e08;--ink:#fff0d9;--soft:#dfbfa3;--accent:#ffb04a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+header{padding:28px 16px 20px;text-align:center}
+h1{margin:0;font:800 clamp(38px,6vw,56px)/1.05 "Frank Ruhl Libre",FrankRuehl,David,serif}
+header p{margin:8px 0 0;color:var(--soft);font-size:19px}
+.stage{background:var(--deep)}
+video{display:block;width:100%;max-width:min(1240px,calc(82vh*16/9));aspect-ratio:16/9;margin:auto;background:#000}
+main{max-width:1240px;margin:auto;padding:32px 16px 56px}
+h2{margin:0 0 16px;font:800 30px/1.15 "Frank Ruhl Libre",FrankRuehl,David,serif}
+#scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+button{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--deep);color:inherit;font:inherit;text-align:start;cursor:pointer}
+button img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+button span{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-weight:600}
+button time{color:var(--soft);font-weight:400}
+button[aria-current=true]{outline:3px solid var(--accent)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(hover:hover){button:hover img{filter:brightness(1.12)}}
+@media(max-width:560px){#scenes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}button span{display:block;padding:8px 10px;font-size:15px;line-height:1.3}button time{display:block}}
+#hd{margin:0;padding:8px 16px;min-height:42px;text-align:center;color:var(--soft);font-size:15px}
+#err{max-width:1240px;margin:auto;padding:12px 16px}
+</style>
+<script>
+/* Plays only after a code on the home page, in the last 12 hours */
+{let t=0;try{t=+localStorage.getItem('films')}catch{}if(!(Date.now()-t<432e5))location.replace('../?film='+location.pathname.split('/').filter(x=>x&&x!=='index.html').pop())}
+</script>
+</head>
+<body>
+<header><h1>הסנה הבוער</h1><p>משה, האש שלא שורפת והשליחות, שמות פרק ג׳</p></header>
+<div class="stage"><video id="film" controls controlslist="nodownload" oncontextmenu="return false" playsinline preload="metadata" poster="poster.jpg" data-src="sneh.mp4"></video><p id="hd" role="status"></p><p id="err" role="alert" hidden>הסרטון לא נטען. כדאי לרענן את הדף ולבדוק את החיבור לאינטרנט.</p></div>
+<main><h2>הסצנות בסרטון</h2><div id="scenes"></div></main>
+<script>
+{
+const film=document.getElementById('film'),hd=document.getElementById('hd'),box=document.getElementById('scenes');
+{let t=0;try{t=+localStorage.getItem('films')}catch{}if(Date.now()-t<432e5)film.src=film.dataset.src}
+const scenes=[[6.1,'משה רועה צאן'],[16.1,'השיח שלא נשרף'],[29.9,'משה, משה'],[41.4,'של נעליך'],[51.1,'אלוהי אברהם'],[60.9,'אלוהים רואה את הסבל'],[72.3,'ארץ זבת חלב ודבש'],[83.6,'לך אל פרעה'],[91,'מי אנוכי'],[102.6,'כי אהיה עמך'],[112.3,'מה שמו'],[120.3,'אהיה אשר אהיה'],[128.6,'זקני ישראל'],[138.7,'לא יצאו בידיים ריקות'],[149.3,'שאלה למחשבה']];
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+box.innerHTML=scenes.map(([t,n],i)=>`<button type="button" id="scene-${i+1}"><img src="s${i+1}.jpg" alt="" loading="lazy" width="480" height="270"><span>${n}<time>${mmss(t)}</time></span></button>`).join('');
+const all=[...box.children];
+/* Some hosts can't skip inside a file that is still loading: remember the wish and jump once the whole film is here. */
+let want=null;
+const canSeek=t=>{const s=film.seekable;return s.length>0&&s.end(s.length-1)>=t};
+const jump=t=>{if(canSeek(t)){want=null;film.currentTime=t}else{want=t;hd.textContent='קופצים לסצנה ברגע שהסרטון נטען'}};
+all.forEach((b,i)=>b.addEventListener('click',()=>{jump(scenes[i][0]);film.play().catch(()=>{});film.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
+film.addEventListener('timeupdate',()=>{const k=scenes.findLastIndex(s=>film.currentTime>=s[0]-.05);all.forEach((b,i)=>b.setAttribute('aria-current',i===k))});
+film.addEventListener('error',()=>document.getElementById('err').hidden=false);
+}
+</script>
+</body>
+</html>
